@@ -716,7 +716,7 @@ export async function registerSlackMonitorSlashCommands(params: {
           ack,
           respond,
           body,
-          prompt: command.text?.trim() ?? "",
+          prompt: command.text?.trim() ? `/${command.text.trim()}` : "",
         });
       },
     );
